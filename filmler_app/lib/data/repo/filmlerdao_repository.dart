@@ -1,0 +1,88 @@
+import 'dart:convert';
+
+import 'package:filmler_app/data/entity/filmler.dart';
+import 'package:filmler_app/sqlite/veritabani_yardimcisi.dart';
+
+class FilmlerDaoRepository {
+  Future<List<Filmler>> filmleriYukle() async {
+    var db = await VeritabaniYardimcisi.veritabaniErisim();
+    List<Map<String,dynamic>> maps = await db.rawQuery("SELECT * FROM filmler");
+
+    return List.generate(maps.length, (i) {
+      var satir = maps[i];
+      return Filmler(id: satir["id"], ad: satir["ad"], resim: satir["resim"], fiyat: satir["fiyat"],);
+    });
+  }
+}
+
+
+
+
+
+
+             11.gün yazılacaklar
+class FilmlerDaoRepository {
+
+  List<Filmler> parseFilmler(String cevap){
+    return FilmlerCevap.fromJson(json.decode(cevap)).filmler;
+  }
+
+Future<List<Filmler>> filmleriYukle() async {
+ var url = "http://kasimadalan.pe.hu/filmler_yeni/tum_filmler.php";
+ var cevap = await Dio().get(url);
+ return parseFilmler(cevap.data.toString());
+  }
+}
+
+
+
+
+
+/* 12.gün
+class FilmlerDaoRepository{
+}
+
+ */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+Future<List<Filmler>> filmleriYukle() async {
+  var filmlerListesi = <Filmler>[];
+  var f1 = Filmler(id: 1, ad: "Django", resim: "django.png", fiyat: 24);
+  var f2 = Filmler(id: 2, ad: "Interstellar", resim: "interstellar.png", fiyat: 32);
+  var f3 = Filmler(id: 3, ad: "Inception", resim: "inception.png", fiyat: 16);
+  var f4 = Filmler(id: 4, ad: "The Hateful Eight", resim: "thehatefuleight.png", fiyat: 28);
+  var f5 = Filmler(id: 5, ad: "The Pianist", resim: "thepianist.png", fiyat: 18);
+  var f6 = Filmler(id: 6, ad: "Anadoluda", resim: "anadoluda.png", fiyat: 10);
+  filmlerListesi.add(f1);
+  filmlerListesi.add(f2);
+  filmlerListesi.add(f3);
+  filmlerListesi.add(f4);
+  filmlerListesi.add(f5);
+  filmlerListesi.add(f6);
+  return filmlerListesi;
+}
+}
